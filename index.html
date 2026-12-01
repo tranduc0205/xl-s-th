@@ -6,13 +6,13 @@
   <title>Tư tưởng Hồ Chí Minh - Chương 5 (Phần III)</title>
   <style>
     :root {
-      --red-dark: #7a0c0c;
-      --red-main: #b31217;
-      --red-light: #e52d27;
-      --gold: #ffd700;
-      --gold-soft: #fff3b0;
-      --cream: #fffdf7;
-      --text-dark: #2b1810;
+      --red-dark: #6b0808;
+      --red-main: #a81015;
+      --gold: #f5c542;
+      --cream-bg: #f6eedc;
+      --cream-card: #fffdf7;
+      --text-red: #8c1111;
+      --text-dark: #2a1a12;
     }
 
     * {
@@ -23,7 +23,7 @@
     }
 
     body {
-      background: radial-gradient(circle at center, var(--red-main), var(--red-dark));
+      background: #4a0606;
       color: #fff;
       height: 100vh;
       display: flex;
@@ -36,16 +36,16 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 12px 28px;
-      background: rgba(0, 0, 0, 0.35);
-      border-bottom: 2px solid rgba(255, 215, 0, 0.4);
+      padding: 10px 28px;
+      background: #380404;
+      border-bottom: 2px solid var(--gold);
+      z-index: 10;
     }
 
     .course-title {
       font-weight: 700;
       color: var(--gold);
       font-size: 1.05rem;
-      letter-spacing: 0.5px;
     }
 
     .course-sub {
@@ -54,256 +54,317 @@
     }
 
     .slide-counter {
-      background: rgba(255, 215, 0, 0.15);
-      border: 1px solid var(--gold);
       color: var(--gold);
-      padding: 6px 14px;
-      border-radius: 20px;
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 1rem;
     }
 
-    /* Main Slide Stage */
+    /* Main Stage */
     main {
       flex: 1;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+    }
+
+    .slide-wrapper {
+      width: 100%;
+      height: 100%;
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 20px 30px;
-      overflow-y: auto;
+      padding: 20px 34px;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
     }
 
-    .slide-card {
+    .slide-exit-left {
+      opacity: 0;
+      transform: translateX(-45px) scale(0.98);
+    }
+
+    .slide-exit-right {
+      opacity: 0;
+      transform: translateX(45px) scale(0.98);
+    }
+
+    /* Cover Theme */
+    .theme-cover {
+      background: repeating-conic-gradient(
+        from 0deg at 50% 50%,
+        #9e0e13 0deg 10deg,
+        #820a0e 10deg 20deg
+      );
       width: 100%;
-      max-width: 1050px;
-      min-height: 440px;
-      background: linear-gradient(135deg, rgba(138, 12, 12, 0.92), rgba(85, 5, 5, 0.95));
+      height: 100%;
+      border-radius: 14px;
       border: 2px solid var(--gold);
-      border-radius: 18px;
-      padding: 36px 44px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
       display: flex;
-      flex-direction: column;
-      justify-content: center;
-      animation: fadeIn 0.4s ease;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 36px;
+      gap: 24px;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.5);
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Cover Slide */
     .cover-center {
+      flex: 1;
       text-align: center;
     }
 
-    .badge {
-      display: inline-block;
-      background: var(--gold);
-      color: var(--red-dark);
-      font-weight: 800;
-      padding: 6px 18px;
-      border-radius: 999px;
-      font-size: 0.9rem;
-      margin-bottom: 18px;
-      text-transform: uppercase;
-    }
-
     .cover-center h1 {
-      font-size: 2.3rem;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 2.2rem;
       color: var(--gold);
-      line-height: 1.3;
-      margin-bottom: 16px;
-      text-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
-    }
-
-    .cover-center p {
-      font-size: 1.2rem;
-      color: #fff3d6;
-      max-width: 780px;
-      margin: 0 auto 24px;
-      line-height: 1.6;
-    }
-
-    .quote-box {
-      background: rgba(255, 215, 0, 0.12);
-      border-left: 5px solid var(--gold);
-      padding: 16px 22px;
-      border-radius: 8px;
-      font-style: italic;
-      color: var(--gold-soft);
-      font-size: 1.15rem;
-      max-width: 750px;
-      margin: 0 auto;
-    }
-
-    /* Content Slide */
-    .slide-header {
-      border-bottom: 2px solid rgba(255, 215, 0, 0.35);
-      padding-bottom: 12px;
-      margin-bottom: 22px;
-    }
-
-    .slide-tag {
-      color: var(--gold);
-      font-size: 0.85rem;
-      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 1px;
+      line-height: 1.25;
+      text-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+      margin-bottom: 12px;
     }
 
-    .slide-header h2 {
-      font-size: 1.85rem;
+    .cover-center .sub-h1 {
+      font-size: 1.25rem;
       color: #fff;
-      margin-top: 4px;
+      font-weight: 600;
+      margin-bottom: 18px;
     }
 
-    .bullet-list {
-      list-style: none;
+    .video-frame {
+      width: 100%;
+      max-width: 460px;
+      aspect-ratio: 16 / 9;
+      margin: 0 auto;
+      border: 3px solid var(--gold);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+      background: #000;
+    }
+
+    .video-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* Content Theme */
+    .theme-cream {
+      background: var(--cream-bg);
+      color: var(--text-dark);
+      width: 100%;
+      height: 100%;
+      border-radius: 14px;
+      border: 2px solid var(--gold);
+      padding: 26px 40px;
+      display: flex;
+      gap: 30px;
+      align-items: center;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.45);
+      overflow-y: auto;
+    }
+
+    .content-left {
+      flex: 1.45;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .content-left h2 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 1.95rem;
+      color: var(--text-red);
+      border-bottom: 2px solid #d4af37;
+      padding-bottom: 8px;
+    }
+
+    .quote-banner {
+      background: rgba(140, 17, 17, 0.07);
+      border-left: 4px solid var(--text-red);
+      padding: 10px 16px;
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-weight: 600;
+      color: #5c0b0b;
+      font-size: 1.05rem;
+    }
+
+    .numbered-card {
+      background: var(--cream-card);
+      border: 1.5px solid #c98a8a;
+      border-radius: 10px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+      font-size: 1.06rem;
+      line-height: 1.48;
+    }
+
+    .num-circle {
+      min-width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--text-red);
+      color: #fff;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      margin-top: 2px;
+    }
+
+    /* Polaroid Photo Frame */
+    .content-right {
+      flex: 0.85;
       display: flex;
       flex-direction: column;
       gap: 16px;
+      align-items: center;
+      justify-content: center;
     }
 
-    .bullet-list li {
-      background: rgba(255, 255, 255, 0.08);
-      padding: 14px 20px;
-      border-radius: 10px;
-      border-left: 4px solid var(--gold);
-      font-size: 1.15rem;
-      line-height: 1.55;
-      color: #fffaf0;
+    .polaroid {
+      background: #fff;
+      padding: 8px 8px 12px 8px;
+      border: 1px solid #ccc;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.28);
+      width: 235px;
+      text-align: center;
+      transition: transform 0.3s ease;
     }
 
-    .bullet-list li strong {
-      color: var(--gold);
+    .polaroid:nth-child(odd) { transform: rotate(-2deg); }
+    .polaroid:nth-child(even) { transform: rotate(2deg); }
+    .polaroid:hover { transform: rotate(0deg) scale(1.04); }
+
+    .polaroid img {
+      width: 100%;
+      height: 155px;
+      object-fit: cover;
+      display: block;
+      background: #e5dcc5;
+    }
+
+    .polaroid span {
+      display: block;
+      margin-top: 7px;
+      font-size: 0.84rem;
+      font-style: italic;
+      color: #333;
+      font-weight: 600;
     }
 
     /* Quiz Styling */
-    .quiz-container {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .quiz-question {
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--gold-soft);
-      margin-bottom: 8px;
-      line-height: 1.5;
-    }
-
     .options-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 12px;
+      margin-top: 10px;
     }
 
     .option-btn {
-      background: rgba(255, 255, 255, 0.12);
-      border: 1.5px solid rgba(255, 215, 0, 0.45);
-      color: #fff;
-      padding: 14px 18px;
+      background: #fff;
+      border: 1.5px solid #b87a7a;
+      color: var(--text-dark);
+      padding: 13px 16px;
       border-radius: 10px;
       text-align: left;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       cursor: pointer;
-      transition: all 0.2s;
+      transition: 0.2s;
+      font-weight: 500;
     }
 
     .option-btn:hover:not(:disabled) {
-      background: rgba(255, 215, 0, 0.25);
-      transform: translateY(-2px);
+      background: #fdf2d6;
+      border-color: var(--text-red);
     }
 
     .option-btn.correct {
       background: #1b7a3d !important;
-      border-color: #4ade80 !important;
+      border-color: #14532d !important;
       color: #fff;
       font-weight: 700;
     }
 
     .option-btn.wrong {
-      background: #8f1d1d !important;
-      border-color: #f87171 !important;
-      opacity: 0.85;
+      background: #b91c1c !important;
+      color: #fff;
     }
 
     .quiz-feedback {
-      margin-top: 10px;
-      padding: 12px 16px;
+      margin-top: 12px;
+      padding: 10px 14px;
       border-radius: 8px;
-      background: rgba(0, 0, 0, 0.35);
-      color: var(--gold-soft);
-      font-size: 1rem;
+      background: #fff3cd;
+      border: 1px solid #d4af37;
+      color: #5c3a00;
+      font-weight: 600;
       display: none;
     }
 
-    .quiz-nav {
+    /* Subtitle Box */
+    .narration-box {
+      width: calc(100% - 68px);
+      margin: 0 auto 8px;
+      background: #2b0303;
+      border: 1.5px solid var(--gold);
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-size: 0.96rem;
+      color: #fff8dc;
+      line-height: 1.4;
+      min-height: 48px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      margin-top: 12px;
+      justify-content: space-between;
+      gap: 12px;
     }
 
-    /* Subtitle / Narration Bar */
-    .narration-box {
-      max-width: 1050px;
-      width: calc(100% - 60px);
-      margin: 0 auto 10px;
-      background: rgba(0, 0, 0, 0.55);
-      border: 1px solid rgba(255, 215, 0, 0.5);
-      border-radius: 10px;
-      padding: 10px 18px;
-      font-size: 0.98rem;
-      color: #fff6d6;
-      line-height: 1.45;
-      min-height: 52px;
-      display: flex;
-      align-items: center;
+    .voice-tag {
+      font-size: 0.8rem;
+      color: var(--gold);
+      white-space: nowrap;
+      border: 1px solid rgba(245, 197, 66, 0.4);
+      padding: 3px 8px;
+      border-radius: 6px;
     }
 
     /* Footer Controls */
     footer {
-      background: rgba(0, 0, 0, 0.45);
-      padding: 12px 24px;
+      background: #380404;
+      padding: 10px 24px;
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
-      border-top: 1px solid rgba(255, 215, 0, 0.3);
+      border-top: 1px solid rgba(245, 197, 66, 0.35);
     }
 
     .ctrl-btn {
-      background: var(--red-main);
+      background: #8c1111;
       color: #fff;
       border: 1.5px solid var(--gold);
-      padding: 8px 18px;
-      border-radius: 8px;
+      padding: 7px 16px;
+      border-radius: 7px;
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       cursor: pointer;
       transition: 0.2s;
     }
 
-    .ctrl-btn:hover {
+    .ctrl-btn:hover, .ctrl-btn.active {
       background: var(--gold);
-      color: var(--red-dark);
-    }
-
-    .ctrl-btn.active {
-      background: var(--gold);
-      color: var(--red-dark);
-      font-weight: 700;
+      color: #380404;
     }
 
     .dots {
       display: flex;
       gap: 6px;
-      margin-left: 10px;
+      margin-left: 8px;
     }
 
     .dot {
@@ -319,10 +380,11 @@
       transform: scale(1.25);
     }
 
-    @media (max-width: 768px) {
+    @media (max-width: 850px) {
+      .theme-cream, .theme-cover { flex-direction: column; padding: 18px; }
+      .content-right { flex-direction: row; flex-wrap: wrap; }
+      .polaroid { width: 160px; }
       .options-grid { grid-template-columns: 1fr; }
-      .slide-card { padding: 24px 20px; }
-      .cover-center h1 { font-size: 1.6rem; }
     }
   </style>
 </head>
@@ -330,18 +392,19 @@
 
   <header>
     <div>
-      <div class="course-title">★ TƯ TƯỞNG HỒ CHÍ MINH • CHƯƠNG 5</div>
+      <div class="course-title">★ Tư tưởng Hồ Chí Minh • Chương 5</div>
       <div class="course-sub">Đại đoàn kết toàn dân tộc và đoàn kết quốc tế</div>
     </div>
-    <div class="slide-counter" id="slideCounter">Slide 1 / 10</div>
+    <div class="slide-counter" id="slideCounter">Slide 1 / 9</div>
   </header>
 
   <main>
-    <div class="slide-card" id="slideContainer"></div>
+    <div class="slide-wrapper" id="slideWrapper"></div>
   </main>
 
-  <div class="narration-box" id="narrationText">
-    Nhấn "Nghe thuyết trình" để nghe giảng tự động cho slide này.
+  <div class="narration-box">
+    <span id="narrationText">Nhấn "Nghe thuyết trình" để nghe giảng slide này.</span>
+    <span class="voice-tag" id="voiceStatus">Giọng đọc: Đang tải...</span>
   </div>
 
   <footer>
@@ -356,108 +419,150 @@
     const slides = [
       {
         type: "cover",
-        tag: "Chương 5 • Phần III",
-        title: "VẬN DỤNG TƯ TƯỞNG HỒ CHÍ MINH VỀ ĐẠI ĐOÀN KẾT TOÀN DÂN TỘC VÀ ĐOÀN KẾT QUỐC TẾ TRONG GIAI ĐOẠN HIỆN NAY",
-        desc: "Từ tư tưởng chiến lược của Chủ tịch Hồ Chí Minh đến hành động thực tiễn của Đảng, Nhà nước và thế hệ sinh viên Việt Nam.",
-        quote: "“Đoàn kết, đoàn kết, đại đoàn kết. Thành công, thành công, đại thành công.” — Hồ Chí Minh",
+        title: "VẬN DỤNG TƯ TƯỞNG HỒ CHÍ MINH VỀ ĐẠI ĐOÀN KẾT",
+        subtitle: "Chương 5 • Phần III: Giai đoạn hiện nay",
+        youtubeId: "S_b15p8P9Y8",
+        leftImg: {
+          src: "bachodaidoanket.jpg",
+          caption: "Bác Hồ với đồng bào các dân tộc"
+        },
+        rightImg: {
+          src: "bachocayruong.jpg",
+          caption: "Bác Hồ cấy lúa cùng nhân dân"
+        },
         speech: "Chào mừng thầy cô và các bạn đến với bài thuyết trình môn Tư tưởng Hồ Chí Minh, Chương 5, Phần 3: Vận dụng tư tưởng Hồ Chí Minh về đại đoàn kết toàn dân tộc và đoàn kết quốc tế trong giai đoạn hiện nay."
       },
       {
         type: "content",
-        tag: "1. Quán triệt tư tưởng đại đoàn kết",
-        title: "Đại đoàn kết là nguồn sức mạnh chiến lược",
-        bullets: [
-          "<strong>Vị trí chiến lược:</strong> Đại đoàn kết toàn dân tộc là đường lối chiến lược nhất quán, quyết định thành công của cách mạng Việt Nam.",
-          "<strong>Nguồn sức mạnh nội sinh:</strong> Là động lực chủ yếu để xây dựng và bảo vệ vững chắc Tổ quốc trong bối cảnh mới.",
-          "<strong>Mục tiêu chung:</strong> Lấy mục tiêu dân giàu, nước mạnh, dân chủ, công bằng, văn minh làm điểm tương đồng."
+        title: "1. Quán triệt tư tưởng đại đoàn kết",
+        quote: "“Đoàn kết, đoàn kết, đại đoàn kết. Thành công, thành công, đại thành công.”",
+        points: [
+          "<strong>Chiến lược lâu dài:</strong> Đại đoàn kết toàn dân tộc là đường lối chiến lược nhất quán, quyết định thành công của cách mạng.",
+          "<strong>Động lực phát triển:</strong> Là nguồn sức mạnh nội sinh to lớn để xây dựng và bảo vệ vững chắc Tổ quốc.",
+          "<strong>Điểm tương đồng:</strong> Lấy mục tiêu dân giàu, nước mạnh, dân chủ, công bằng, văn minh làm mẫu số chung."
         ],
-        speech: "Thứ nhất, cần quán triệt sâu sắc tư tưởng Hồ Chí Minh: đại đoàn kết toàn dân tộc là đường lối chiến lược, là nguồn sức mạnh nội sinh quyết định thắng lợi của sự nghiệp xây dựng và bảo vệ Tổ quốc."
+        images: [
+          {
+            src: "bachodaidoanket.jpg",
+            caption: "Đại đoàn kết các dân tộc Việt Nam"
+          },
+          {
+            src: "covubongda.jpg",
+            caption: "Sức mạnh gắn kết cộng đồng ngày nay"
+          }
+        ],
+        speech: "Thứ nhất, cần quán triệt sâu sắc tư tưởng Hồ Chí Minh: đại đoàn kết toàn dân tộc là đường lối chiến lược lâu dài, là nguồn sức mạnh nội sinh quyết định thắng lợi của sự nghiệp xây dựng và bảo vệ Tổ quốc."
       },
       {
         type: "content",
-        tag: "2. Xây dựng khối đại đoàn kết toàn dân tộc",
-        title: "Củng cố nền tảng và phát huy dân chủ",
-        bullets: [
-          "<strong>Nền tảng vững chắc:</strong> Củng cố liên minh giai cấp công nhân với giai cấp nông dân và đội ngũ trí thức dưới sự lãnh đạo của Đảng.",
-          "<strong>Phát huy dân chủ:</strong> Thực hành dân chủ rộng rãi, tôn trọng lợi ích chính đáng của các tầng lớp nhân dân, đồng bào dân tộc và tôn giáo.",
-          "<strong>Kiều bào ở nước ngoài:</strong> Người Việt Nam ở nước ngoài là bộ phận không tách rời của cộng đồng dân tộc Việt Nam."
+        title: "2. Xây dựng khối đại đoàn kết toàn dân",
+        quote: "“Dễ trăm lần không dân cũng chịu, khó vạn lần dân liệu cũng xong.”",
+        points: [
+          "<strong>Nền tảng liên minh:</strong> Củng cố vững chắc liên minh giai cấp công nhân với giai cấp nông dân và đội ngũ trí thức.",
+          "<strong>Phát huy dân chủ:</strong> Tôn trọng lợi ích chính đáng của mọi tầng lớp nhân dân, đồng bào dân tộc và tôn giáo.",
+          "<strong>Gắn kết kiều bào:</strong> Người Việt Nam ở nước ngoài là bộ phận máu thịt không tách rời của dân tộc Việt Nam."
         ],
-        speech: "Thứ hai, để xây dựng khối đại đoàn kết vững mạnh, phải củng cố liên minh công nông trí thức, phát huy dân chủ, chăm lo lợi ích chính đáng của mọi tầng lớp nhân dân và gắn kết chặt chẽ đồng bào ta ở nước ngoài."
+        images: [
+          {
+            src: "bachocayruong.jpg",
+            caption: "Bác Hồ luôn gắn bó mật thiết với nhân dân"
+          }
+        ],
+        speech: "Thứ hai, để xây dựng khối đại đoàn kết vững mạnh, phải củng cố liên minh công nông trí thức, thực hành dân chủ rộng rãi, chăm lo lợi ích chính đáng của nhân dân và gắn kết đồng bào ta ở nước ngoài."
       },
       {
         type: "content",
-        tag: "3. Xây dựng Đảng và Nhà nước trong sạch",
-        title: "Hạt nhân lãnh đạo khối đại đoàn kết",
-        bullets: [
-          "<strong>Đảng là hạt nhân:</strong> Đảng Cộng sản Việt Nam vừa là thành viên, vừa là lực lượng lãnh đạo khối đại đoàn kết toàn dân tộc.",
-          "<strong>Xây dựng, chỉnh đốn Đảng:</strong> Kiên quyết phòng, chống tham nhũng, tiêu cực; giữ vững niềm tin của nhân dân đối với Đảng.",
+        title: "3. Xây dựng Đảng và Nhà nước trong sạch",
+        quote: "“Đảng có vững cách mệnh mới thành công, cũng như người cầm lái có vững thuyền mới chạy.”",
+        points: [
+          "<strong>Hạt nhân lãnh đạo:</strong> Đảng Cộng sản Việt Nam vừa là thành viên, vừa là lực lượng lãnh đạo khối đại đoàn kết.",
+          "<strong>Chỉnh đốn Đảng:</strong> Kiên quyết phòng, chống tham nhũng, tiêu cực; giữ vững niềm tin của nhân dân với Đảng.",
           "<strong>Nhà nước của dân:</strong> Xây dựng Nhà nước pháp quyền xã hội chủ nghĩa thực sự của nhân dân, do nhân dân và vì nhân dân."
+        ],
+        images: [
+          {
+            src: "bachocayruong.jpg",
+            caption: "Gần dân, trọng dân, vì nhân dân phục vụ"
+          }
         ],
         speech: "Thứ ba, muốn đoàn kết toàn dân thì trước hết nội bộ Đảng phải đoàn kết, trong sạch và vững mạnh. Đảng là hạt nhân lãnh đạo, phải không ngừng tự chỉnh đốn để giữ trọn niềm tin của nhân dân."
       },
       {
         type: "content",
-        tag: "4. Mặt trận Tổ quốc và các đoàn thể",
-        title: "Đổi mới nội dung và phương thức hoạt động",
-        bullets: [
-          "<strong>Vai trò nòng cốt:</strong> Mặt trận Tổ quốc Việt Nam giữ vai trò nòng cốt chính trị trong tập hợp, đoàn kết mọi tầng lớp nhân dân.",
-          "<strong>Giám sát và phản biện:</strong> Nâng cao chất lượng giám sát, phản biện xã hội, bảo vệ quyền và lợi ích hợp pháp của người dân.",
-          "<strong>Hướng về cơ sở:</strong> Đa dạng hóa hình thức tập hợp quần chúng, tránh hành chính hóa, hình thức."
+        title: "4. Mặt trận Tổ quốc và các đoàn thể",
+        quote: "“Chính sách Mặt trận là một chính sách rất quan trọng. Công tác Mặt trận là một công tác rất quan trọng.”",
+        points: [
+          "<strong>Vai trò nòng cốt:</strong> Mặt trận Tổ quốc Việt Nam giữ vai trò nòng cốt chính trị trong tập hợp mọi tầng lớp nhân dân.",
+          "<strong>Giám sát, phản biện:</strong> Nâng cao chất lượng giám sát và phản biện xã hội, bảo vệ quyền lợi hợp pháp của người dân.",
+          "<strong>Hướng về cơ sở:</strong> Đổi mới phương thức hoạt động, đa dạng hóa hình thức tập hợp quần chúng, tránh hình thức."
         ],
-        speech: "Thứ tư, tiếp tục đổi mới phương thức hoạt động của Mặt trận Tổ quốc và các tổ chức chính trị xã hội, phát huy vai trò giám sát, phản biện xã hội và gắn bó mật thiết với cơ sở."
+        images: [
+          {
+            src: "bachodaidoanket.jpg",
+            caption: "Tập hợp rộng rãi mọi tầng lớp nhân dân"
+          }
+        ],
+        speech: "Thứ tư, tiếp tục đổi mới nội dung và phương thức hoạt động của Mặt trận Tổ quốc và các tổ chức chính trị xã hội, phát huy vai trò giám sát, phản biện xã hội và gắn bó mật thiết với cơ sở."
       },
       {
         type: "content",
-        tag: "5. Kết hợp sức mạnh dân tộc với sức mạnh thời đại",
-        title: "Mở rộng và tăng cường đoàn kết quốc tế",
-        bullets: [
-          "<strong>Đường lối đối ngoại:</strong> Độc lập, tự chủ, hòa bình, hữu nghị, hợp tác và phát triển; đa phương hóa, đa dạng hóa quan hệ.",
-          "<strong>Vị thế Việt Nam:</strong> Việt Nam là bạn, là đối tác tin cậy và là thành viên tích cực, có trách nhiệm của cộng đồng quốc tế.",
-          "<strong>Độc lập tự chủ:</strong> Hội nhập quốc tế sâu rộng nhưng luôn giữ vững độc lập, chủ quyền và bản sắc văn hóa dân tộc."
+        title: "5. Mở rộng và tăng cường đoàn kết quốc tế",
+        quote: "“Làm bạn với tất cả mọi nước dân chủ và không gây thù oán với một ai.”",
+        points: [
+          "<strong>Đường lối đối ngoại:</strong> Độc lập, tự chủ, hòa bình, hữu nghị, hợp tác và phát triển; đa phương hóa, đa dạng hóa.",
+          "<strong>Đối tác tin cậy:</strong> Việt Nam là bạn, là đối tác tin cậy và thành viên có trách nhiệm của cộng đồng quốc tế.",
+          "<strong>Kết hợp sức mạnh:</strong> Kết hợp chặt chẽ sức mạnh dân tộc với sức mạnh thời đại trên cơ sở giữ vững độc lập chủ quyền."
+        ],
+        images: [
+          {
+            src: "hoptac_Asian.jpg",
+            caption: "Việt Nam chủ động hội nhập ASEAN - LHQ"
+          }
         ],
         speech: "Thứ năm, kết hợp chặt chẽ sức mạnh dân tộc với sức mạnh thời đại thông qua đường lối đối ngoại độc lập, tự chủ, đa phương hóa, đa dạng hóa, đưa Việt Nam trở thành đối tác tin cậy của cộng đồng quốc tế."
       },
       {
         type: "content",
-        tag: "6. Trách nhiệm của thế hệ trẻ và sinh viên",
-        title: "Hành động cụ thể trong học tập và cuộc sống",
-        bullets: [
-          "<strong>Rèn luyện bản lĩnh:</strong> Kiên định lý tưởng cách mạng, tỉnh táo trước các luận điệu xuyên tạc, chia rẽ khối đại đoàn kết trên không gian mạng.",
-          "<strong>Tinh thần tương thân tương ái:</strong> Tích cực tham gia hoạt động tình nguyện, hỗ trợ cộng đồng, gắn bó tập thể lớp và nhà trường.",
-          "<strong>Hội nhập tri thức:</strong> Chủ động học tập khoa học công nghệ, ngoại ngữ để góp phần xây dựng đất nước giàu mạnh."
+        title: "6. Trách nhiệm của sinh viên hiện nay",
+        quote: "“Non sông Việt Nam có trở nên tươi đẹp hay không... chính là nhờ một phần lớn ở công học tập của các em.”",
+        points: [
+          "<strong>Bản lĩnh chính trị:</strong> Tỉnh táo trước các thông tin xấu độc, luận điệu xuyên tạc chia rẽ khối đại đoàn kết trên mạng xã hội.",
+          "<strong>Đoàn kết tập thể:</strong> Tích cực tham gia hoạt động tình nguyện, hỗ trợ cộng đồng, xây dựng tập thể lớp đoàn kết.",
+          "<strong>Làm chủ tri thức:</strong> Nỗ lực học tập khoa học công nghệ, ngoại ngữ để góp phần xây dựng đất nước phồn vinh."
+        ],
+        images: [
+          {
+            src: "covubongda.jpg",
+            caption: "Lòng yêu nước và tự hào dân tộc của thế hệ trẻ"
+          }
         ],
         speech: "Thứ sáu, đối với sinh viên chúng ta, vận dụng tư tưởng đoàn kết của Bác chính là giữ gìn sự đoàn kết trong tập thể, tích cực giúp đỡ cộng đồng, tỉnh táo trước thông tin xấu độc và nỗ lực học tập để cống hiến cho đất nước."
       },
       {
-        type: "content",
-        tag: "7. Tổng kết phần III",
-        title: "Đoàn kết là sức mạnh vô địch",
-        bullets: [
-          "<strong>Chân lý xuyên suốt:</strong> Đại đoàn kết toàn dân tộc kết hợp đoàn kết quốc tế là bài học kinh nghiệm hàng đầu của cách mạng Việt Nam.",
-          "<strong>Sức mạnh phát triển:</strong> Khơi dậy khát vọng phát triển đất nước phồn vinh, hạnh phúc.",
-          "<strong>Thông điệp hành động:</strong> Mỗi công dân, mỗi sinh viên là một mắt xích bền chặt trong khối đại đoàn kết toàn dân tộc."
-        ],
-        speech: "Tổng kết lại, đại đoàn kết toàn dân tộc và đoàn kết quốc tế là nguồn sức mạnh vô địch đưa cách mạng Việt Nam đi từ thắng lợi này đến thắng lợi khác. Sau đây mời cả lớp cùng tham gia phần câu hỏi trắc nghiệm củng cố kiến thức."
-      },
-      {
         type: "quiz",
-        tag: "Củng cố kiến thức • Phần Trắc nghiệm",
-        title: "Trắc nghiệm nhanh: Tư tưởng Hồ Chí Minh Chương 5",
-        speech: "Mời các bạn trả lời 5 câu hỏi trắc nghiệm sau đây để ôn tập lại trọng tâm kiến thức Chương 5."
+        title: "Củng cố kiến thức • Trắc nghiệm nhanh",
+        speech: "Sau đây mời cả lớp cùng tham gia phần câu hỏi trắc nghiệm nhanh để ôn tập lại trọng tâm kiến thức Chương 5."
       },
       {
         type: "cover",
-        tag: "Kết thúc bài thuyết trình",
         title: "CẢM ƠN THẦY CÔ VÀ CÁC BẠN ĐÃ LẮNG NGHE!",
-        desc: "Nhóm thực hiện xin trân trọng cảm ơn sự theo dõi và đóng góp ý kiến của thầy cô cùng toàn thể các bạn.",
-        quote: "“Đoàn kết là sức mạnh, là then chốt của thành công.” — Hồ Chí Minh",
+        subtitle: "Bài thuyết trình Tư tưởng Hồ Chí Minh • Chương 5",
+        youtubeId: "",
+        leftImg: {
+          src: "bachodaidoanket.jpg",
+          caption: "Đoàn kết, đại đoàn kết"
+        },
+        rightImg: {
+          src: "covubongda.jpg",
+          caption: "Thành công, đại thành công"
+        },
         speech: "Bài thuyết trình của nhóm đến đây là kết thúc. Xin chân thành cảm ơn thầy cô và các bạn đã chú ý lắng nghe!"
       }
     ];
 
     const quizData = [
       {
-        q: "Câu 1: Theo tư tưởng Hồ Chí Minh, đại đoàn kết toàn dân tộc có vị trí như thế nào trong sự nghiệp cách mạng?",
+        q: "Câu 1: Theo tư tưởng Hồ Chí Minh, đại đoàn kết toàn dân tộc có vị trí như thế nào?",
         options: [
           "A. Là sách lược tạm thời trong từng giai đoạn",
           "B. Là vấn đề có ý nghĩa chiến lược, quyết định thành công của cách mạng",
@@ -465,7 +570,7 @@
           "D. Là nhiệm vụ riêng của Mặt trận Tổ quốc"
         ],
         answer: 1,
-        explain: "Chính xác! Hồ Chí Minh khẳng định đại đoàn kết toàn dân tộc là đường lối chiến lược nhất quán, quyết định thành công của cách mạng."
+        explain: "Chính xác! Đại đoàn kết toàn dân tộc là đường lối chiến lược nhất quán, quyết định thành công của cách mạng."
       },
       {
         q: "Câu 2: Nền tảng của khối đại đoàn kết toàn dân tộc theo tư tưởng Hồ Chí Minh là gì?",
@@ -487,10 +592,10 @@
           "D. Thay thế hoàn toàn vai trò của Nhà nước"
         ],
         answer: 2,
-        explain: "Chính xác! Đảng vừa là một bộ phận của khối đại đoàn kết, vừa là hạt nhân lãnh đạo khối đại đoàn kết toàn dân tộc."
+        explain: "Chính xác! Đảng vừa là một bộ phận của khối đại đoàn kết, vừa là hạt nhân lãnh đạo."
       },
       {
-        q: "Câu 4: Phương châm đối ngoại của Việt Nam hiện nay vận dụng tư tưởng đoàn kết quốc tế của Hồ Chí Minh là gì?",
+        q: "Câu 4: Phương châm đối ngoại của Việt Nam hiện nay vận dụng tư tưởng đoàn kết quốc tế là gì?",
         options: [
           "A. Khép kín để bảo vệ bản sắc dân tộc",
           "B. Chỉ hợp tác với các nước láng giềng",
@@ -498,18 +603,7 @@
           "D. Phụ thuộc vào các cường quốc kinh tế"
         ],
         answer: 2,
-        explain: "Chính xác! Việt Nam thực hiện đường lối đối ngoại độc lập, tự chủ, hòa bình, hữu nghị, hợp tác, đa phương hóa, đa dạng hóa."
-      },
-      {
-        q: "Câu 5: Theo Hồ Chí Minh, muốn thực hiện đoàn kết quốc tế tốt thì yếu tố nào giữ vai trò quyết định?",
-        options: [
-          "A. Viện trợ từ bên ngoài",
-          "B. Nội lực của dân tộc và khối đại đoàn kết trong nước",
-          "C. Vị trí địa lý thuận lợi",
-          "D. Tài nguyên thiên nhiên phong phú"
-        ],
-        answer: 1,
-        explain: "Chính xác! Thực lực và nội lực của dân tộc là cái gốc, có nội lực mạnh mới tranh thủ tốt sự ủng hộ quốc tế."
+        explain: "Chính xác! Việt Nam thực hiện đường lối đối ngoại độc lập, tự chủ, đa phương hóa, đa dạng hóa."
       }
     ];
 
@@ -519,61 +613,117 @@
     let currentQuizIndex = 0;
     let quizScore = 0;
     let answeredCurrent = false;
+    let viVoice = null;
 
-    const slideContainer = document.getElementById("slideContainer");
+    const slideWrapper = document.getElementById("slideWrapper");
     const slideCounter = document.getElementById("slideCounter");
     const narrationText = document.getElementById("narrationText");
+    const voiceStatus = document.getElementById("voiceStatus");
     const speakBtn = document.getElementById("speakBtn");
     const autoBtn = document.getElementById("autoBtn");
     const dotsContainer = document.getElementById("dotsContainer");
+
+    function loadVietnameseVoice() {
+      const voices = window.speechSynthesis.getVoices();
+      viVoice =
+        voices.find(v => v.lang.includes("vi") && (v.name.includes("HoaiMy") || v.name.includes("Google"))) ||
+        voices.find(v => v.lang.toLowerCase().includes("vi")) ||
+        null;
+
+      if (viVoice) {
+        voiceStatus.textContent = "Giọng: " + viVoice.name.replace("Microsoft ", "").split(" - ")[0];
+      } else {
+        voiceStatus.textContent = "Mẹo: Mở bằng Edge để có giọng Việt chuẩn";
+      }
+    }
+
+    window.speechSynthesis.onvoiceschanged = loadVietnameseVoice;
+    loadVietnameseVoice();
 
     function renderDots() {
       dotsContainer.innerHTML = "";
       slides.forEach((_, idx) => {
         const dot = document.createElement("div");
         dot.className = "dot" + (idx === currentSlide ? " active" : "");
-        dot.onclick = () => goToSlide(idx);
+        dot.onclick = () => changeSlide(idx);
         dotsContainer.appendChild(dot);
       });
     }
 
-    function renderSlide() {
+    function renderSlideContent() {
       const s = slides[currentSlide];
       slideCounter.textContent = `Slide ${currentSlide + 1} / ${slides.length}`;
       narrationText.textContent = s.speech;
       renderDots();
 
       if (s.type === "cover") {
-        slideContainer.innerHTML = `
-          <div class="cover-center">
-            <div class="badge">${s.tag}</div>
-            <h1>${s.title}</h1>
-            <p>${s.desc}</p>
-            <div class="quote-box">${s.quote}</div>
+        const videoHtml = s.youtubeId
+          ? `<div class="video-frame"><iframe src="https://www.youtube.com/embed/${s.youtubeId}" allowfullscreen></iframe></div>`
+          : `<div class="quote-banner" style="background:rgba(255,215,0,0.15); color:#fff3b0; border-color:#f5c542; max-width:600px; margin:0 auto;">“Đoàn kết, đoàn kết, đại đoàn kết. Thành công, thành công, đại thành công.”</div>`;
+
+        slideWrapper.innerHTML = `
+          <div class="theme-cover">
+            <div class="polaroid">
+              <img src="${s.leftImg.src}" alt="">
+              <span>${s.leftImg.caption}</span>
+            </div>
+            <div class="cover-center">
+              <h1>${s.title}</h1>
+              <div class="sub-h1">${s.subtitle}</div>
+              ${videoHtml}
+            </div>
+            <div class="polaroid">
+              <img src="${s.rightImg.src}" alt="">
+              <span>${s.rightImg.caption}</span>
+            </div>
           </div>
         `;
       } else if (s.type === "content") {
-        const itemsHtml = s.bullets.map(b => `<li>${b}</li>`).join("");
-        slideContainer.innerHTML = `
-          <div class="slide-header">
-            <div class="slide-tag">${s.tag}</div>
-            <h2>${s.title}</h2>
+        const pointsHtml = s.points
+          .map((p, i) => `<div class="numbered-card"><div class="num-circle">${i + 1}</div><div>${p}</div></div>`)
+          .join("");
+
+        const imgsHtml = (s.images || [])
+          .map(img => `<div class="polaroid"><img src="${img.src}" alt=""><span>${img.caption}</span></div>`)
+          .join("");
+
+        slideWrapper.innerHTML = `
+          <div class="theme-cream">
+            <div class="content-left">
+              <h2>${s.title}</h2>
+              ${s.quote ? `<div class="quote-banner">${s.quote}</div>` : ""}
+              ${pointsHtml}
+            </div>
+            <div class="content-right">${imgsHtml}</div>
           </div>
-          <ul class="bullet-list">${itemsHtml}</ul>
         `;
       } else if (s.type === "quiz") {
         renderQuiz();
       }
     }
 
+    function changeSlide(newIdx, direction = "next") {
+      if (newIdx === currentSlide) return;
+      stopSpeech();
+      const exitClass = direction === "next" ? "slide-exit-left" : "slide-exit-right";
+      slideWrapper.classList.add(exitClass);
+
+      setTimeout(() => {
+        currentSlide = newIdx;
+        renderSlideContent();
+        slideWrapper.classList.remove(exitClass);
+      }, 240);
+    }
+
     function renderQuiz() {
       if (currentQuizIndex >= quizData.length) {
-        slideContainer.innerHTML = `
-          <div class="cover-center">
-            <div class="badge">Hoàn thành trắc nghiệm</div>
-            <h1>BẠN ĐẠT ${quizScore} / ${quizData.length} CÂU ĐÚNG!</h1>
-            <p>Chúc mừng bạn đã nắm vững nội dung vận dụng tư tưởng Hồ Chí Minh về đại đoàn kết toàn dân tộc và đoàn kết quốc tế.</p>
-            <button class="ctrl-btn active" onclick="resetQuiz()">🔄 Làm lại trắc nghiệm</button>
+        slideWrapper.innerHTML = `
+          <div class="theme-cream" style="justify-content:center; text-align:center;">
+            <div class="content-left" style="align-items:center;">
+              <h2>Hoàn thành phần trắc nghiệm!</h2>
+              <p style="font-size:1.4rem; font-weight:700; color:#8c1111;">Bạn trả lời đúng ${quizScore} / ${quizData.length} câu hỏi</p>
+              <button class="ctrl-btn active" onclick="resetQuiz()">🔄 Làm lại trắc nghiệm</button>
+            </div>
           </div>
         `;
         return;
@@ -581,60 +731,47 @@
 
       const item = quizData[currentQuizIndex];
       answeredCurrent = false;
-      const optionsHtml = item.options
-        .map((opt, idx) => `<button class="option-btn" id="opt-${idx}" onclick="checkAnswer(${idx})">${opt}</button>`)
+      const opts = item.options
+        .map((opt, idx) => `<button class="option-btn" onclick="checkAnswer(${idx})">${opt}</button>`)
         .join("");
 
-      slideContainer.innerHTML = `
-        <div class="slide-header">
-          <div class="slide-tag">Câu hỏi ${currentQuizIndex + 1} / ${quizData.length} • Điểm: ${quizScore}</div>
-          <h2>Trắc nghiệm củng cố kiến thức</h2>
-        </div>
-        <div class="quiz-container">
-          <div class="quiz-question">${item.q}</div>
-          <div class="options-grid">${optionsHtml}</div>
-          <div class="quiz-feedback" id="quizFeedback"></div>
-          <div class="quiz-nav">
-            <span style="color:#f3e5ab; font-size:0.9rem;">Chọn một đáp án để kiểm tra</span>
-            <button class="ctrl-btn" id="nextQuizBtn" style="display:none;" onclick="nextQuiz()">Câu tiếp theo ➡</button>
+      slideWrapper.innerHTML = `
+        <div class="theme-cream">
+          <div class="content-left">
+            <h2>${slides[currentSlide].title} (Câu ${currentQuizIndex + 1}/${quizData.length})</h2>
+            <div style="font-size:1.2rem; font-weight:700; color:#2a1a12;">${item.q}</div>
+            <div class="options-grid">${opts}</div>
+            <div class="quiz-feedback" id="quizFeedback"></div>
+            <div style="margin-top:8px;">
+              <button class="ctrl-btn" id="nextQuizBtn" style="display:none;" onclick="nextQuiz()">Câu tiếp theo ➡</button>
+            </div>
           </div>
         </div>
       `;
     }
 
-    function checkAnswer(selectedIdx) {
+    function checkAnswer(idx) {
       if (answeredCurrent) return;
       answeredCurrent = true;
       const item = quizData[currentQuizIndex];
-      const feedback = document.getElementById("quizFeedback");
-      const nextBtn = document.getElementById("nextQuizBtn");
-
-      document.querySelectorAll(".option-btn").forEach((btn, idx) => {
-        btn.disabled = true;
-        if (idx === item.answer) btn.classList.add("correct");
-        else if (idx === selectedIdx) btn.classList.add("wrong");
+      const fb = document.getElementById("quizFeedback");
+      document.querySelectorAll(".option-btn").forEach((b, i) => {
+        b.disabled = true;
+        if (i === item.answer) b.classList.add("correct");
+        else if (i === idx) b.classList.add("wrong");
       });
-
-      if (selectedIdx === item.answer) {
+      if (idx === item.answer) {
         quizScore++;
-        feedback.textContent = "✅ " + item.explain;
+        fb.textContent = "✅ " + item.explain;
       } else {
-        feedback.textContent = "❌ Chưa chính xác. " + item.explain;
+        fb.textContent = "❌ Chưa đúng. " + item.explain;
       }
-      feedback.style.display = "block";
-      nextBtn.style.display = "inline-block";
+      fb.style.display = "block";
+      document.getElementById("nextQuizBtn").style.display = "inline-block";
     }
 
-    function nextQuiz() {
-      currentQuizIndex++;
-      renderQuiz();
-    }
-
-    function resetQuiz() {
-      currentQuizIndex = 0;
-      quizScore = 0;
-      renderQuiz();
-    }
+    function nextQuiz() { currentQuizIndex++; renderQuiz(); }
+    function resetQuiz() { currentQuizIndex = 0; quizScore = 0; renderQuiz(); }
 
     function stopSpeech() {
       window.speechSynthesis.cancel();
@@ -645,10 +782,11 @@
 
     function speakCurrentSlide() {
       window.speechSynthesis.cancel();
-      const text = slides[currentSlide].speech;
-      const utterance = new SpeechSynthesisUtterance(text);
+      loadVietnameseVoice();
+      const utterance = new SpeechSynthesisUtterance(slides[currentSlide].speech);
       utterance.lang = "vi-VN";
-      utterance.rate = 1.0;
+      if (viVoice) utterance.voice = viVoice;
+      utterance.rate = 1.02;
 
       utterance.onstart = () => {
         isSpeaking = true;
@@ -662,61 +800,33 @@
         speakBtn.classList.remove("active");
         if (isAuto && currentSlide < slides.length - 1) {
           setTimeout(() => {
-            currentSlide++;
-            renderSlide();
-            speakCurrentSlide();
-          }, 800);
+            changeSlide(currentSlide + 1, "next");
+            setTimeout(speakCurrentSlide, 350);
+          }, 700);
         }
       };
 
       window.speechSynthesis.speak(utterance);
     }
 
-    function toggleSpeak() {
-      if (isSpeaking) {
-        stopSpeech();
-      } else {
-        speakCurrentSlide();
-      }
-    }
+    function toggleSpeak() { isSpeaking ? stopSpeech() : speakCurrentSlide(); }
 
     function toggleAuto() {
       isAuto = !isAuto;
       autoBtn.textContent = isAuto ? "⏭ Tự chuyển: Bật" : "⏭ Tự chuyển: Tắt";
       autoBtn.classList.toggle("active", isAuto);
-      if (isAuto && !isSpeaking) {
-        speakCurrentSlide();
-      }
+      if (isAuto && !isSpeaking) speakCurrentSlide();
     }
 
-    function nextSlide() {
-      stopSpeech();
-      if (currentSlide < slides.length - 1) {
-        currentSlide++;
-        renderSlide();
-      }
-    }
+    function nextSlide() { if (currentSlide < slides.length - 1) changeSlide(currentSlide + 1, "next"); }
+    function prevSlide() { if (currentSlide > 0) changeSlide(currentSlide - 1, "prev"); }
 
-    function prevSlide() {
-      stopSpeech();
-      if (currentSlide > 0) {
-        currentSlide--;
-        renderSlide();
-      }
-    }
-
-    function goToSlide(idx) {
-      stopSpeech();
-      currentSlide = idx;
-      renderSlide();
-    }
-
-    document.addEventListener("keydown", (e) => {
+    document.addEventListener("keydown", e => {
       if (e.key === "ArrowRight") nextSlide();
       if (e.key === "ArrowLeft") prevSlide();
     });
 
-    renderSlide();
+    renderSlideContent();
   </script>
 </body>
 </html>
